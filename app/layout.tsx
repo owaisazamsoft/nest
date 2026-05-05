@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Link from "next/link";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -27,7 +28,71 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="">
+
+        <div className=" bg-zinc-50 font-sans dark:bg-black">
+          <main className="min-h-screen bg-[#f8f6f1] text-gray-900 overflow-hidden">
+
+    
+         <header className="border-b border-gray-200 bg-white/90 backdrop-blur sticky top-0 z-50">
+        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <div className="w-12 h-12 rounded-full bg-[#c8a96b] flex items-center justify-center text-white font-bold text-lg shadow-md">
+              T
+            </div>
+            <div>
+              <h1 className="text-xl font-bold tracking-wide">Travelio</h1>
+              <p className="text-xs text-gray-500">Travel Marketplace</p>
+            </div>
+          </div>
+
+          <nav className="hidden lg:flex items-center gap-8 text-sm font-medium">
+            <Link href="/" className="hover:text-[#c8a96b] transition-all duration-300">Home</Link>
+            <Link href="/about" className="hover:text-[#c8a96b] transition-all duration-300">About Us</Link>
+            <Link href="/destination" className="hover:text-[#c8a96b] transition-all duration-300">Top Destinations</Link>
+            <Link href="/" className="hover:text-[#c8a96b] transition-all duration-300">Our Top Trip</Link>
+            <Link href="/" className="hover:text-[#c8a96b] transition-all duration-300">Blog</Link>
+            <Link href="/" className="hover:text-[#c8a96b] transition-all duration-300">Contact Us</Link>
+          </nav>
+
+          <div className="flex items-center gap-4">
+            <button className="hidden md:block text-sm font-medium hover:text-[#c8a96b] transition-all">
+              Sign In
+            </button>
+            <button className="bg-[#c8a96b] hover:bg-[#b69555] text-white px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 shadow-lg hover:scale-105">
+              Become A Partner
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div className="content" >
+            {children}
+      </div>
+    
+        
+        <footer className="bg-[#111111] text-white py-14">
+        <div className="max-w-7xl mx-auto px-6 flex flex-col lg:flex-row items-center justify-between gap-6">
+          <div>
+            <h4 className="text-3xl font-black">Travelio</h4>
+            <p className="mt-3 text-gray-400 max-w-md leading-7">
+              Turning your travel dreams into unforgettable adventures.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap gap-6 text-sm text-gray-300">
+            <a href="#" className="hover:text-[#c8a96b] transition-all duration-300">Home</a>
+            <a href="#" className="hover:text-[#c8a96b] transition-all duration-300">About</a>
+            <a href="#" className="hover:text-[#c8a96b] transition-all duration-300">Tours</a>
+            <a href="#" className="hover:text-[#c8a96b] transition-all duration-300">Blog</a>
+            <a href="#" className="hover:text-[#c8a96b] transition-all duration-300">Contact</a>
+          </div>
+        </div>
+      </footer>
+
+      </main>
+    </div>
+        </body>
     </html>
   );
 }
